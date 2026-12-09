@@ -900,6 +900,92 @@
         "SAS": 15,
         "REP": 24
       }
+    },
+    "ako": {
+      "vysledky": {
+        "SMER": 17.2,
+        "PS": 24.2,
+        "HLAS": 8.1,
+        "SLOV": 8.7,
+        "KDH": 7.9,
+        "SAS": 8.4,
+        "SNS": 4.4,
+        "REP": 10.7,
+        "Aliancia": 3.6,
+        "ROD": 3.1
+      },
+      "mandaty": {
+        "SMER": 30,
+        "PS": 46,
+        "HLAS": 14,
+        "SLOV": 15,
+        "KDH": 13,
+        "SAS": 14,
+        "REP": 19
+      }
+    },
+    "focus": {
+      "vysledky": {
+        "SMER": 17.3,
+        "PS": 22.2,
+        "HLAS": 8.8,
+        "SLOV": 10.4,
+        "KDH": 6.1,
+        "SAS": 6.6,
+        "SNS": 3.3,
+        "REP": 11.2,
+        "Aliancia": 4.4,
+        "ROD": 2.9
+      },
+      "mandaty": {
+        "SMER": 32,
+        "PS": 40,
+        "HLAS": 16,
+        "SLOV": 19,
+        "KDH": 11,
+        "SAS": 12,
+        "REP": 20
+      }
+    },
+    "ipsos": {
+      "vysledky": {
+        "SMER": 17.2,
+        "PS": 24.1,
+        "HLAS": 6.8,
+        "SLOV": 10.8,
+        "KDH": 6.9,
+        "SAS": 8.5,
+        "SNS": 1.0,
+        "REP": 12.3,
+        "Aliancia": 4.3,
+        "ROD": 2.0
+      },
+      "mandaty": {
+        "SMER": 30,
+        "PS": 42,
+        "HLAS": 12,
+        "SLOV": 19,
+        "KDH": 12,
+        "SAS": 14,
+        "REP": 21
+      }
+    }
+  },
+  "12": {
+    "nms": {
+      "vysledky": {
+        "SMER": 16.4,
+        "PS": 25.0,
+        "HLAS": 7.8,
+        "SLOV": 9.5,
+        "KDH": 5.4,
+        "SAS": 7.4,
+        "SNS": 1.6,
+        "REP": 13.5,
+        "Aliancia": 3.8,
+        "ROD": 1.8
+      },
+      "mandaty": null
     }
   }
 }

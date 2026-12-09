@@ -73,6 +73,7 @@ PARTY_MAPPING = {
 
     # Magyar Alliance
     "Aliancia": "Aliancia",
+    "Alliance": "Aliancia",
     "Hungarian Alliance": "Aliancia",
     "Szövetség": "Aliancia",
     "Magyar Szövetség": "Aliancia",
@@ -81,6 +82,7 @@ PARTY_MAPPING = {
     "Sme rodina": "ROD",
     "We Are Family": "ROD",
     "ROD": "ROD",
+    "SR": "ROD",
     "Sme Rodina": "ROD",
 }
 
@@ -121,6 +123,7 @@ def fetch_wikipedia_page(url: str) -> str:
         'format': 'json',
         'prop': 'text',
         'disableeditsection': 'true',
+        'redirects': 1,  # page gets renamed (e.g. "next" -> "2027"); follow the redirect
     }
 
     # Wikimedia UA policy requires a real contact; fake ones get 429-blocked
@@ -353,6 +356,9 @@ def parse_polling_table(df: pd.DataFrame, table_type: str = 'percentages') -> Li
             # only gets the Slovakia party value, not its former partners
             if any(skip in col_lower for skip in ['ľsns', 'lsns', 'others', 'lead', 'zľ', 'kú']):
                 continue
+            # "PS and Democrats" is a group header over separate PS / Democrats
+            # subcolumns; drop it so each subcolumn maps to its own party
+            col_lower = col_lower.replace('ps and democrats', '')
             for wiki_name, short_name in PARTY_MAPPING.items():
                 # Use word boundary matching to avoid partial matches
                 pattern = r'\b' + re.escape(wiki_name.lower()) + r'\b'
@@ -389,6 +395,10 @@ def parse_polling_table(df: pd.DataFrame, table_type: str = 'percentages') -> Li
                 value = parse_percentage(str(row.get(col, '')))
             if value is not None:
                 data[party_name] = value
+
+        # A joint PS+DEM list is one cell spanning both columns; keep it under PS only
+        if 'DEM' in data and data['DEM'] == data.get('PS'):
+            del data['DEM']
 
         if data:
             record = {
@@ -557,8 +567,8 @@ def main():
     records = scrape_wikipedia_polls(args.url)
 
     if not records:
-        print("No polling data found!")
-        return
+        # Fail loudly so the scheduled job goes red instead of silently skipping polls
+        raise SystemExit("No polling data found!")
 
     print(f"\nTotal records scraped: {len(records)}")
 
