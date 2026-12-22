@@ -986,6 +986,29 @@
         "ROD": 1.8
       },
       "mandaty": null
+    },
+    "ako": {
+      "vysledky": {
+        "SMER": 16.8,
+        "PS": 24.0,
+        "HLAS": 8.3,
+        "SLOV": 9.6,
+        "KDH": 8.2,
+        "SAS": 8.9,
+        "SNS": 4.5,
+        "REP": 10.0,
+        "Aliancia": 4.7,
+        "ROD": 1.5
+      },
+      "mandaty": {
+        "SMER": 30,
+        "PS": 42,
+        "HLAS": 14,
+        "SLOV": 17,
+        "KDH": 14,
+        "SAS": 16,
+        "REP": 17
+      }
     }
   }
 }
